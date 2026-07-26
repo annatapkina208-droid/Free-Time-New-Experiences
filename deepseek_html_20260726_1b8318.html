@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>Free Time · New Experiences</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+    body {
+      background: #f8f7f4;
+      color: #1e1e2a;
+      padding: 24px 16px 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .container {
+      max-width: 820px;
+      width: 100%;
+      background: white;
+      border-radius: 32px;
+      padding: 28px 22px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+      transition: 0.2s;
+    }
+    h1, h2, h3 {
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+    h1 { font-size: 1.9rem; margin-bottom: 4px; }
+    .subhead {
+      color: #4a4a5a;
+      border-left: 4px solid #b7b0e6;
+      padding-left: 14px;
+      margin: 8px 0 20px 0;
+      font-size: 1rem;
+      font-weight: 400;
+    }
+    .section {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 18px 16px 22px;
+      margin-bottom: 28px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+      border: 1px solid #f0edea;
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.3rem;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px dashed #e2ddd6;
+    }
+    .section-title span {
+      background: #eae6f0;
+      padding: 2px 12px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #3b3561;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .option-card {
+      background: #f6f5fa;
+      border-radius: 20px;
+      padding: 14px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.15s;
+      border: 2px solid transparent;
+      font-weight: 500;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.02);
+    }
+    .option-card:hover {
+      background: #edebf5;
+      border-color: #ccc3e6;
+    }
+    .option-card.selected {
+      border-color: #6d5bb5;
+      background: #e6dffa;
+    }
+    .flex-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .tag {
+      background: #eae6f0;
+      padding: 4px 14px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+    }
+    .btn {
+      background: #2b233f;
+      border: none;
+      color: white;
+      padding: 10px 24px;
+      border-radius: 60px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.15s;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .btn:hover {
+      background: #1d1630;
+      transform: scale(0.97);
+    }
+    .btn-outline {
+      background: transparent;
+      color: #2b233f;
+      border: 2px solid #d3ccdf;
+    }
+    .btn-outline:hover {
+      background: #f0edf7;
+      border-color: #b3a8cc;
+    }
+    .vocab-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 10px 0 6px;
+    }
+    .vocab-item {
+      background: #f0f0f5;
+      padding: 6px 18px;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      border: 1px solid #e2dbea;
+    }
+    .task-box {
+      background: #faf9fc;
+      border-radius: 20px;
+      padding: 16px 18px;
+      margin: 14px 0 6px;
+      border-left: 6px solid #a391d1;
+    }
+    .input-group {
+      margin: 12px 0 8px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #dcd7e6;
+      border-radius: 20px;
+      font-size: 1rem;
+      background: white;
+      transition: 0.15s;
+      margin: 6px 0;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #7d67b5;
+      box-shadow: 0 0 0 3px rgba(109, 91, 181, 0.15);
+    }
+    .grammar-example {
+      background: #f5f2fc;
+      padding: 14px 16px;
+      border-radius: 18px;
+      margin: 12px 0;
+    }
+    .feedback {
+      padding: 8px 12px;
+      border-radius: 40px;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+    .feedback.correct { background: #dff0d8; color: #1e5a2a; }
+    .feedback.wrong { background: #f8dddd; color: #9e3a3a; }
+    .hidden { display: none; }
+    .mt-2 { margin-top: 16px; }
+    .mb-1 { margin-bottom: 8px; }
+    .text-muted { color: #5b556b; }
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: #e7e4ee;
+      border-radius: 10px;
+      margin: 10px 0 18px;
+    }
+    .progress-fill {
+      height: 6px;
+      background: #6d5bb5;
+      border-radius: 10px;
+      width: 0%;
+      transition: width 0.2s;
+    }
+    .roleplay-box {
+      background: #f3effa;
+      padding: 14px 18px;
+      border-radius: 24px;
+    }
+    @media (max-width: 500px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .container { padding: 16px; }
+    }
+    .check-icon { margin-right: 6px; }
+    .emoji-big { font-size: 1.6rem; vertical-align: middle; }
+  </style>
+</head>
+<body>
+<div class="container" id="app">
+
+  <h1>✨ Free Time & New Experiences</h1>
+  <div class="subhead">A2+ → B1 · 60–70 min interactive lesson</div>
+
+  <!-- PROGRESS -->
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+  <!-- ====== 1 WARM-UP ====== -->
+  <section class="section" id="warmupSection">
+    <div class="section-title"><span>🔥</span> Warm‑up · This or That?</div>
+    <p class="text-muted" style="margin-bottom:14px;">Choose one option and explain why (you can answer aloud, then click to reveal).</p>
+    <div id="warmupContainer"></div>
+    <div class="flex-between mt-2">
+      <span class="tag">Speaking</span>
+      <button class="btn btn-outline" id="warmupNextBtn">Next →</button>
+    </div>
+  </section>
+
+  <!-- ====== 2 VOCABULARY ====== -->
+  <section class="section hidden" id="vocabSection">
+    <div class="section-title"><span>📘</span> Vocabulary · Free time & growth</div>
+    <div class="vocab-list" id="vocabList"></div>
+    <div class="task-box">
+      <p><strong>Task 1 — Personalisation</strong><br>Which of these describe you? (say aloud or write)</p>
+      <textarea rows="2" placeholder="e.g. I often scroll through social media, but I want to take up a hobby..." style="resize:vertical;"></textarea>
+    </div>
+    <div class="task-box">
+      <p><strong>Task 2 — Mini Story</strong><br>Make a short story (4–5 sentences) using at least 2 phrases.</p>
+      <textarea rows="3" placeholder="Last year I decided to challenge myself and take up a new hobby..." style="resize:vertical;"></textarea>
+    </div>
+    <div class="flex-between"><span class="tag">Lexis</span><button class="btn btn-outline" id="vocabNextBtn">Next →</button></div>
+  </section>
+
+  <!-- ====== 3 GRAMMAR ====== -->
+  <section class="section hidden" id="grammarSection">
+    <div class="section-title"><span>📐</span> Grammar · Past Simple vs Present Perfect</div>
+    <div class="grammar-example">
+      <p><strong>Past Simple → finished time</strong><br>I tried tennis <u>last year</u>.  /  I visited Paris <u>in 2022</u>.</p>
+      <p><strong>Present Perfect → life experience</strong><br>I have tried tennis.  /  I have visited Paris three times.</p>
+    </div>
+    <p><em>Which sentence tells us when? Which is about life experience?</em></p>
+    <div style="margin:16px 0 8px;font-weight:500;">✅ Controlled practice</div>
+    <div id="grammarQuiz"></div>
+    <div class="flex-between mt-2"><span class="tag">Grammar</span><button class="btn btn-outline" id="grammarNextBtn">Next →</button></div>
+  </section>
+
+  <!-- ====== 4 READING ====== -->
+  <section class="section hidden" id="readingSection">
+    <div class="section-title"><span>📖</span> Reading & Comprehension</div>
+    <div style="background:#f7f5fc;padding:16px 18px;border-radius:24px;margin-bottom:12px;">
+      <p style="font-weight:500;">Last year, Emma realised that she was wasting a lot of time watching videos online. She often felt bored and unhappy. One day, she decided to try something new and took up photography.</p>
+      <p>At first, it was difficult because she didn’t know how to use the camera properly. However, she didn’t give up. She watched tutorials and practised every weekend.</p>
+      <p>Now she has improved a lot. She has taken hundreds of photos and has even won a school competition. Emma says that trying something new was the best decision she has ever made.</p>
+    </div>
+    <div id="readingQuestions"></div>
+    <div class="task-box">
+      <p><strong>Task 2 — Retelling</strong> (say aloud: 5–6 sentences).</p>
+      <textarea rows="3" placeholder="Emma was unhappy because..." style="resize:vertical;"></textarea>
+    </div>
+    <div class="task-box">
+      <p><strong>Task 3 — Mini Discussion</strong></p>
+      <ul style="padding-left:20px;color:#2e2842;">
+        <li>Do you think Emma made the right decision? Why?</li>
+        <li>Can hobbies change your life?</li>
+      </ul>
+    </div>
+    <div class="flex-between"><span class="tag">Reading</span><button class="btn btn-outline" id="readingNextBtn">Next →</button></div>
+  </section>
+
+  <!-- ====== 5 ROLE PLAY ====== -->
+  <section class="section hidden" id="roleplaySection">
+    <div class="section-title"><span>🎭</span> Role Play · Give advice</div>
+    <div class="roleplay-box">
+      <p><strong>Scenario:</strong> <em>“I waste all my time online and feel bored. Give me advice.”</em></p>
+      <p>Use: <strong>You should… / If I were you, I would… / Why don’t you…?</strong></p>
+    </div>
+    <textarea rows="2" placeholder="You could say: You should try a new hobby..." style="resize:vertical;"></textarea>
+    <p class="text-muted" style="margin-top:6px;">Then swap roles. Practise spontaneous speech.</p>
+    <div class="flex-between"><span class="tag">Speaking</span><button class="btn btn-outline" id="roleplayNextBtn">Next →</button></div>
+  </section>
+
+  <!-- ====== 6 SPEAKING CHALLENGE ====== -->
+  <section class="section hidden" id="speakingChallengeSection">
+    <div class="section-title"><span>🎤</span> Speaking Challenge (B1 Moment)</div>
+    <p><strong>Topic:</strong> <em>Something new I want to try and how it can change my life.</em></p>
+    <div style="background:#eae6f0;padding:12px 16px;border-radius:20px;margin:10px 0;">
+      <p><strong>Plan:</strong> I would like to… / I think it will help me because… / In the future… / However…</p>
+    </div>
+    <p style="margin:8px 0;">Prepare 2 minutes, then speak for 1.5–2 min.</p>
+    <textarea rows="3" placeholder="I would like to learn to play the guitar because..." style="resize:vertical;"></textarea>
+    <div class="flex-between"><span class="tag">B1 moment</span><button class="btn btn-outline" id="speakingNextBtn">Next →</button></div>
+  </section>
+
+  <!-- ====== 7 HOMEWORK / FINAL ====== -->
+  <section class="section hidden" id="finalSection">
+    <div class="section-title"><span>📝</span> Homework & Reflection</div>
+    <div class="task-box">
+      <p><strong>Write 90–120 words</strong> about a new activity you have tried or want to try.</p>
+      <ul style="padding-left:20px;margin:6px 0 12px;">
+        <li>min 2 tenses</li>
+        <li>3 linkers (because, however, when, if, so)</li>
+        <li>1 complex sentence</li>
+      </ul>
+      <textarea rows="5" placeholder="I have never tried surfing before, but I would love to learn because..." style="resize:vertical;"></textarea>
+    </div>
+    <p style="margin-top:12px;"><strong>🎯 Great job! You’ve covered A2+ → B1 skills.</strong></p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0;">
+      <span class="tag">✅ Grammar</span>
+      <span class="tag">✅ Vocab</span>
+      <span class="tag">✅ Reading</span>
+      <span class="tag">✅ Speaking</span>
+    </div>
+    <button class="btn" id="resetBtn">🔄 Start over</button>
+  </section>
+
+  <!-- navigation -->
+  <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:24px;padding-top:16px;border-top:1px solid #e6e1ec;">
+    <span id="stepIndicator" style="background:#eeeaf5;padding:4px 18px;border-radius:40px;">1 / 7</span>
+    <div style="display:flex;gap:10px;">
+      <button class="btn btn-outline" id="prevBtn" disabled>← Back</button>
+      <button class="btn" id="nextBtn">Next →</button>
+    </div>
+  </div>
+</div>
+<script>
+  (function(){
+    // ---------- DATA ----------
+    const warmupQuestions = [
+      { q: "Stay at home 🆚 Go out with friends" },
+      { q: "Watch films 🆚 Play sports" },
+      { q: "Try something new 🆚 Do something safe" },
+      { q: "Spend money 🆚 Save money" },
+      { q: "Summer 🆚 Winter holidays" }
+    ];
+
+    const vocabList = [
+      "hang out with friends", "take up a hobby", "try something new", "waste time",
+      "scroll through social media", "improve your skills", "get bored",
+      "challenge yourself", "give up", "step out of your comfort zone"
+    ];
+
+    const grammarQuizData = [
+      { q: "I ____ sushi last year.", options: ["have tried", "tried"], correct: "tried" },
+      { q: "She ____ up a hobby in June.", options: ["has taken", "took"], correct: "took" },
+      { q: "I ____ never been camping.", options: ["have", "went"], correct: "have" },
+      { q: "We ____ to the cinema yesterday.", options: ["went", "have gone"], correct: "went" },
+      { q: "He ____ a lot this year.", options: ["has improved", "improved"], correct: "has improved" },
+      { q: "I ____ that film yesterday.", options: ["have watched", "watched"], correct: "watched" },
+      { q: "She ____ skateboarding yet.", options: ["didn't try", "hasn't tried"], correct: "hasn't tried" }
+    ];
+
+    const readingQuestions = [
+      { q: "Why was Emma unhappy?", answer: "She was wasting time online and felt bored." },
+      { q: "What hobby did she take up?", answer: "Photography." },
+      { q: "Why was it difficult?", answer: "She didn’t know how to use the camera properly." },
+      { q: "What has she achieved?", answer: "She has taken hundreds of photos and won a school competition." }
+    ];
+
+    // ---------- STATE ----------
+    let currentStep = 0;
+    const totalSteps = 7; // 0..6
+    const sections = [
+      'warmupSection',
+      'vocabSection',
+      'grammarSection',
+      'readingSection',
+      'roleplaySection',
+      'speakingChallengeSection',
+      'finalSection'
+    ];
+
+    // ---------- RENDER ----------
+    function renderWarmup() {
+      const container = document.getElementById('warmupContainer');
+      container.innerHTML = '';
+      warmupQuestions.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'option-card';
+        div.textContent = item.q;
+        div.dataset.idx = idx;
+        div.addEventListener('click', function(e) {
+          // deselect siblings
+          const parent = this.parentElement;
+          Array.from(parent.children).forEach(c => c.classList.remove('selected'));
+          this.classList.add('selected');
+          // optional: show feedback
+        });
+        container.appendChild(div);
+      });
+    }
+
+    function renderVocab() {
+      const container = document.getElementById('vocabList');
+      container.innerHTML = '';
+      vocabList.forEach(word => {
+        const span = document.createElement('span');
+        span.className = 'vocab-item';
+        span.textContent = word;
+        container.appendChild(span);
+      });
+    }
+
+    function renderGrammar() {
+      const container = document.getElementById('grammarQuiz');
+      container.innerHTML = '';
+      grammarQuizData.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.style.marginBottom = '18px';
+        div.style.background = '#f9f8fe';
+        div.style.padding = '12px 14px';
+        div.style.borderRadius = '18px';
+        div.innerHTML = `<p style="font-weight:500;margin-bottom:6px;">${idx+1}. ${item.q}</p>`;
+        const optDiv = document.createElement('div');
+        optDiv.style.display = 'flex';
+        optDiv.style.gap = '14px';
+        optDiv.style.flexWrap = 'wrap';
+        item.options.forEach(opt => {
+          const btn = document.createElement('button');
+          btn.className = 'btn btn-outline';
+          btn.textContent = opt;
+          btn.style.padding = '6px 18px';
+          btn.style.fontSize = '0.9rem';
+          btn.addEventListener('click', function(e) {
+            const parentDiv = this.closest('div');
+            // remove previous feedback
+            const oldFb = parentDiv.querySelector('.feedback');
+            if (oldFb) oldFb.remove();
+            const fb = document.createElement('div');
+            fb.className = 'feedback';
+            const isCorrect = (opt === item.correct);
+            fb.textContent = isCorrect ? '✅ Correct!' : `❌ Try again. Correct: ${item.correct}`;
+            fb.className = `feedback ${isCorrect ? 'correct' : 'wrong'}`;
+            fb.style.marginTop = '10px';
+            parentDiv.appendChild(fb);
+          });
+          optDiv.appendChild(btn);
+        });
+        div.appendChild(optDiv);
+        container.appendChild(div);
+      });
+    }
+
+    function renderReading() {
+      const container = document.getElementById('readingQuestions');
+      container.innerHTML = '';
+      readingQuestions.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.style.background = '#f5f2fc';
+        div.style.padding = '12px 16px';
+        div.style.borderRadius = '18px';
+        div.style.marginBottom = '12px';
+        div.innerHTML = `<p><strong>${idx+1}.</strong> ${item.q}</p>
+          <details style="margin-top:6px;cursor:pointer;color:#4a3e6b;">
+            <summary>💡 show answer</summary>
+            <p style="margin-top:6px;background:white;padding:8px 12px;border-radius:30px;">${item.answer}</p>
+          </details>`;
+        container.appendChild(div);
+      });
+    }
+
+    // ---------- NAVIGATION ----------
+    function updateSections() {
+      sections.forEach((id, idx) => {
+        const el = document.getElementById(id);
+        if (el) {
+          if (idx === currentStep) el.classList.remove('hidden');
+          else el.classList.add('hidden');
+        }
+      });
+      // progress
+      const pct = ((currentStep+1) / totalSteps) * 100;
+      document.getElementById('progressFill').style.width = Math.min(pct, 100) + '%';
+      document.getElementById('stepIndicator').textContent = `${currentStep+1} / ${totalSteps}`;
+      document.getElementById('prevBtn').disabled = (currentStep === 0);
+    }
+
+    function goToStep(step) {
+      if (step < 0 || step >= totalSteps) return;
+      currentStep = step;
+      updateSections();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ---------- EVENT LISTENERS ----------
+    document.addEventListener('DOMContentLoaded', function() {
+      renderWarmup();
+      renderVocab();
+      renderGrammar();
+      renderReading();
+      updateSections();
+
+      document.getElementById('nextBtn').addEventListener('click', function() {
+        if (currentStep < totalSteps-1) goToStep(currentStep+1);
+      });
+      document.getElementById('prevBtn').addEventListener('click', function() {
+        if (currentStep > 0) goToStep(currentStep-1);
+      });
+
+      // individual next buttons inside sections
+      const nextMap = {
+        'warmupNextBtn': 1,
+        'vocabNextBtn': 2,
+        'grammarNextBtn': 3,
+        'readingNextBtn': 4,
+        'roleplayNextBtn': 5,
+        'speakingNextBtn': 6
+      };
+      Object.keys(nextMap).forEach(id => {
+        const btn = document.getElementById(id);
+        if (btn) {
+          btn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            const target = nextMap[id];
+            if (target < totalSteps) goToStep(target);
+          });
+        }
+      });
+
+      // reset
+      document.getElementById('resetBtn').addEventListener('click', function() {
+        goToStep(0);
+        // clear selected warmup
+        document.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+        // clear textareas
+        document.querySelectorAll('textarea').forEach(t => t.value = '');
+        // remove grammar feedback
+        document.querySelectorAll('.feedback').forEach(f => f.remove());
+        // reset grammar buttons style
+        document.querySelectorAll('#grammarQuiz .btn-outline').forEach(b => {
+          b.style.background = 'transparent';
+          b.style.color = '#2b233f';
+        });
+      });
+    });
+
+  })();
+</script>
+</body>
+</html>
